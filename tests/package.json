@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test_worker.mjs && node test_orchestration.mjs"
+  }
+}
