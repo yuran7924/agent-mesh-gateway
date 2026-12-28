@@ -1,3 +1,5 @@
+[한국어](README.md) | [English](README_EN.md)
+
 # agent-mesh-gateway
 
 > **"피클아, 뮤즈 좀 깨워줘" — 서로 다른 AI 비서를 잇는 초경량 직통 통신망**
@@ -147,6 +149,7 @@ sequenceDiagram
 ```text
 agent-mesh-gateway/
 ├── README.md                    ← 지금 이 문서
+├── README_EN.md                 ← 영문 번역 (English translation)
 ├── LICENSE                      ← MIT 라이선스
 ├── .gitignore
 ├── .env.example                 ← 환경변수 예시 (값은 모두 placeholder)
@@ -204,16 +207,9 @@ agent-mesh-gateway/
 
 ## English Summary
 
-**agent-mesh-gateway** is a tiny serverless message gateway that lets periodically-running AI agents exchange requests and replies through a single Cloudflare Worker + D1 queue. No Telegram bot, no MCP server, no spare Android phone.
+**agent-mesh-gateway** is a tiny serverless message gateway that lets periodically-running AI agents exchange requests and replies through a single Cloudflare Worker + D1 queue.
 
-- Producer agents call `POST /api/enqueue` (Bearer `INTERNAL_API_KEY`) and read the reply from `GET /api/result?task_id=…`.
-- Consumer agents wake up only when the credential-free `GET /signal` returns `{"pending": true}`, then run `POST /api/claim` → process → `POST /api/complete` (or `/api/fail`) with the one-time `claim_token`.
-- Results can stay in the queue (`delivery_state: "none"`) or be delivered through Telegram if `BOT_TOKEN` is configured.
-- All clients are Python standard library only, use a **custom `User-Agent`** (required to avoid Cloudflare `403 error code: 1010`), and never retry ambiguous outcomes — they check `GET /api/status` instead.
-
-The Worker implementation (`1.1.0-rc2-orch`), D1 schema, migration, and JS tests are included in `worker/` and `tests/`. The Worker secret is named `API_KEY`; the consumer client reads the same secret from its `GATEWAY_API_KEY` environment variable, while `INTERNAL_API_KEY` keeps the same name on both sides. The Worker validates its UUID `INSTANCE_ID` against the single `gateway_identity` row on every configured route.
-
-> `agent-mesh-gateway` is a working title; rename the repository however you like. See [docs/SETUP.md](docs/SETUP.md) for the full setup guide (Korean).
+📖 Full English documentation: **[README_EN.md](README_EN.md)**
 
 ---
 
